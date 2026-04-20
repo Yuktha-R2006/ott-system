@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StreamVault — OTT Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="logo">
+        <span class="logo-icon">▶</span>
+        <span class="logo-text">StreamVault</span>
+      </div>
+      <nav>
+        <a class="nav-item active" data-tab="dashboard">
+          <span class="icon">⬛</span> Dashboard
+        </a>
+        <a class="nav-item" data-tab="users">
+          <span class="icon">👤</span> Users
+        </a>
+        <a class="nav-item" data-tab="plans">
+          <span class="icon">📦</span> Plans
+        </a>
+        <a class="nav-item" data-tab="subscriptions">
+          <span class="icon">🔔</span> Subscriptions
+        </a>
+        <a class="nav-item" data-tab="content">
+          <span class="icon">🎬</span> Content
+        </a>
+        <a class="nav-item" data-tab="watchhistory">
+          <span class="icon">📺</span> Watch History
+        </a>
+        <a class="nav-item" data-tab="payments">
+          <span class="icon">💳</span> Payments
+        </a>
+      </nav>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <!-- DASHBOARD -->
+      <section id="dashboard" class="tab active">
+        <div class="page-header">
+          <h1>Dashboard</h1>
+          <p>Overview of your OTT platform</p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Total Users</div>
+            <div class="stat-value" id="stat-users">—</div>
+          </div>
+          <div class="stat-card accent">
+            <div class="stat-label">Active Subscriptions</div>
+            <div class="stat-value" id="stat-subs">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total Content</div>
+            <div class="stat-value" id="stat-content">—</div>
+          </div>
+          <div class="stat-card accent">
+            <div class="stat-label">Total Revenue (₹)</div>
+            <div class="stat-value" id="stat-revenue">—</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- USERS -->
+      <section id="users" class="tab">
+        <div class="page-header">
+          <h1>Users</h1>
+          <button class="btn" onclick="toggleForm('user-form')">
+            + Add User
+          </button>
+        </div>
+        <div class="form-box hidden" id="user-form">
+          <h3>Add New User</h3>
+          <div class="form-grid">
+            <input type="text" id="u-name" placeholder="Full Name" />
+            <input type="email" id="u-email" placeholder="Email" />
+            <input type="text" id="u-phone" placeholder="Phone Number" />
+          </div>
+          <button class="btn" onclick="addUser()">Save User</button>
+        </div>
+        <div class="table-wrap">
+          <table id="users-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Joined</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PLANS -->
+      <section id="plans" class="tab">
+        <div class="page-header">
+          <h1>Plans</h1>
+          <button class="btn" onclick="toggleForm('plan-form')">
+            + Add Plan
+          </button>
+        </div>
+        <div class="form-box hidden" id="plan-form">
+          <h3>Add New Plan</h3>
+          <div class="form-grid">
+            <input
+              type="text"
+              id="p-name"
+              placeholder="Plan Name (e.g. Premium)"
+            />
+            <input type="number" id="p-price" placeholder="Price (₹)" />
+            <input
+              type="number"
+              id="p-duration"
+              placeholder="Duration (days)"
+            />
+            <input type="number" id="p-screens" placeholder="Max Screens" />
+            <select id="p-quality">
+              <option value="">Select Quality</option>
+              <option>SD</option>
+              <option>HD</option>
+              <option>Full HD</option>
+              <option>4K</option>
+            </select>
+          </div>
+          <button class="btn" onclick="addPlan()">Save Plan</button>
+        </div>
+        <div class="table-wrap">
+          <table id="plans-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Plan</th>
+                <th>Price</th>
+                <th>Duration</th>
+                <th>Screens</th>
+                <th>Quality</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SUBSCRIPTIONS -->
+      <section id="subscriptions" class="tab">
+        <div class="page-header">
+          <h1>Subscriptions</h1>
+          <button class="btn" onclick="toggleForm('sub-form')">
+            + Add Subscription
+          </button>
+        </div>
+        <div class="form-box hidden" id="sub-form">
+          <h3>Add Subscription</h3>
+          <div class="form-grid">
+            <select id="s-user">
+              <option value="">Select User</option>
+            </select>
+            <select id="s-plan">
+              <option value="">Select Plan</option>
+            </select>
+          </div>
+          <button class="btn" onclick="addSubscription()">
+            Save Subscription
+          </button>
+        </div>
+        <div class="table-wrap">
+          <table id="subs-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>User</th>
+                <th>Plan</th>
+                <th>Start</th>
+                <th>End</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- CONTENT -->
+      <section id="content" class="tab">
+        <div class="page-header">
+          <h1>Content</h1>
+          <button class="btn" onclick="toggleForm('content-form')">
+            + Add Content
+          </button>
+        </div>
+        <div class="form-box hidden" id="content-form">
+          <h3>Add Content</h3>
+          <div class="form-grid">
+            <input type="text" id="c-title" placeholder="Title" />
+            <select id="c-type">
+              <option value="">Select Type</option>
+              <option>Movie</option>
+              <option>Series</option>
+              <option>Documentary</option>
+              <option>Short</option>
+            </select>
+            <input type="text" id="c-genre" placeholder="Genre" />
+            <input type="text" id="c-language" placeholder="Language" />
+            <input type="number" id="c-year" placeholder="Release Year" />
+          </div>
+          <button class="btn" onclick="addContent()">Save Content</button>
+        </div>
+        <div class="table-wrap">
+          <table id="content-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Type</th>
+                <th>Genre</th>
+                <th>Language</th>
+                <th>Year</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- WATCH HISTORY -->
+      <section id="watchhistory" class="tab">
+        <div class="page-header">
+          <h1>Watch History</h1>
+          <button class="btn" onclick="toggleForm('watch-form')">
+            + Add Entry
+          </button>
+        </div>
+        <div class="form-box hidden" id="watch-form">
+          <h3>Add Watch History</h3>
+          <div class="form-grid">
+            <select id="w-user">
+              <option value="">Select User</option>
+            </select>
+            <select id="w-content">
+              <option value="">Select Content</option>
+            </select>
+            <input
+              type="number"
+              id="w-duration"
+              placeholder="Duration watched (mins)"
+            />
+          </div>
+          <button class="btn" onclick="addWatchHistory()">Save Entry</button>
+        </div>
+        <div class="table-wrap">
+          <table id="watch-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>User</th>
+                <th>Title</th>
+                <th>Watched On</th>
+                <th>Duration (min)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PAYMENTS -->
+      <section id="payments" class="tab">
+        <div class="page-header">
+          <h1>Payments</h1>
+          <button class="btn" onclick="toggleForm('pay-form')">
+            + Add Payment
+          </button>
+        </div>
+        <div class="form-box hidden" id="pay-form">
+          <h3>Add Payment</h3>
+          <div class="form-grid">
+            <input type="number" id="pay-subid" placeholder="Subscription ID" />
+            <input type="number" id="pay-amount" placeholder="Amount (₹)" />
+            <select id="pay-mode">
+              <option value="">Payment Mode</option>
+              <option>UPI</option>
+              <option>Credit Card</option>
+              <option>Debit Card</option>
+              <option>Net Banking</option>
+              <option>Wallet</option>
+            </select>
+          </div>
+          <button class="btn" onclick="addPayment()">Save Payment</button>
+        </div>
+        <div class="table-wrap">
+          <table id="payments-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>User</th>
+                <th>Plan</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th>Mode</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
